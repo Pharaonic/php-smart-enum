@@ -3,4 +3,6 @@ parameters:
     phpVersion: 80500
     paths:
         - src
-        - tests
+        # The trait is only analysed where an enum uses it.
+        - tests/Fixtures
+    tmpDir: .phpstan-cache
