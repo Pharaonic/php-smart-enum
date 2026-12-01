@@ -21,9 +21,7 @@ final class CaseMethods
      */
     private static array $methods = [];
 
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * Cases of the given enum keyed by their is<Case>() method name.
