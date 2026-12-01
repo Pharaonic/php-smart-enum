@@ -1,26 +1,15 @@
 ## Summary
 
-<!-- What does this pull request do, and why? Link related issues (e.g. "Closes #123"). -->
+Explain what changed and why.
 
 ## Changes
 
--
+Describe the meaningful implementation or API changes.
 
-## Testing
+## Compatibility
 
-<!-- How was this tested? Include the enums and calls you used, with the results they produce. -->
+Describe compatibility or deprecation impact when relevant.
 
-## Backward compatibility
+## Notes
 
-<!-- Does this change any public method, signature or result? If so, describe the impact. -->
-
-## Checklist
-
-- [ ] Tests added/updated
-- [ ] Backward compatibility considered (no public API change, or it is described above)
-- [ ] PHPStan passes (`composer analyse`)
-- [ ] Coding style passes (`composer lint`)
-- [ ] Documentation updated if applicable
-- [ ] `CHANGELOG.md` updated if applicable
-- [ ] Scope is focused on a single change
-- [ ] No unnecessary dependencies added
+Add reviewer context only when useful.
