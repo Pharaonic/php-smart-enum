@@ -40,6 +40,7 @@ The matching rules:
 - An enum case matches only when it is the same case, like `eq()`.
 - A string or an int matches when it equals **this case's own** name or backing value.
 - Comparison is strict: an int-backed case matches `1`, never `'1'`.
+- Strictness applies to the value the method receives. In a file without `declare(strict_types=1)`, PHP itself converts `1.0` or `true` to `1` before `is()` and `hasValue()` see it, so `Priority::High->is(true)` is `true` there. `in()` and `notIn()` reject a float, `bool` or `null` in the list with a `TypeError`.
 
 ```php
 $priority = Priority::High; // case High = 1
