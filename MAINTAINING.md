@@ -11,7 +11,7 @@ Smart, lightweight helpers for native PHP enums: one `SmartEnum` trait adds name
 One branch per PHP minor, each requiring exactly that minor (`"php": ">=8.N <8.N+1"`):
 
 ```text
-8.1.x  8.2.x  8.3.x  8.4.x  8.5.x
+8.1.x  8.2.x  8.3.x  8.4.x  8.5.x  8.6.x
 ```
 
 There is no `8.0.x`: native enums arrived in PHP 8.1. `develop` follows the newest line.
