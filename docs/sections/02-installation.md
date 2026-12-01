@@ -4,7 +4,7 @@ Install the package with Composer. There is nothing to register or configure.
 
 ### Requirements
 
-- PHP 8.5 (`>=8.5 <8.6`)
+- PHP 8.6 (`>=8.6 <8.7`)
 - No runtime dependencies
 
 ### Composer Installation

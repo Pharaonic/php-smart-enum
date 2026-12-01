@@ -2,10 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
-## 8.5.2 - Unreleased
+## 8.6.0 - Unreleased
+
+The `8.6.x` line targets PHP 8.6. Behavior is identical to the `8.5.x` line.
 
 ### Changed
 
+- **Requires PHP `>=8.6 <8.7`.** Use the `8.5.x` line on PHP 8.5.
+- PHPStan analyses against PHP 8.6.
+- Development tooling moves to Pest 5 and PHPUnit 13, since Pest 4 cannot install on PHP 8.6.
 - The documentation has an upgrade guide, and the README shows installation and a usage example.
 - Tests run on Pest and the code style is checked by Pint; CI runs validation, style, static analysis, tests, the security audit and an archive check in order, behind one quality gate.
 

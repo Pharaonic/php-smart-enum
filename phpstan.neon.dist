@@ -1,6 +1,6 @@
 parameters:
     level: max
-    phpVersion: 80500
+    phpVersion: 80600
     paths:
         - src
         # The trait is only analysed where an enum uses it.
