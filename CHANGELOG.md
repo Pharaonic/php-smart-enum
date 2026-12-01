@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## 8.3.1 - Unreleased
+
+### Changed
+
+- The documentation has an upgrade guide, and the README shows installation and a usage example.
+- Tests run on Pest and the code style is checked by Pint; CI runs validation, style, static analysis, tests, the security audit and an archive check in order, behind one quality gate.
+
 ## 8.3.0 - 2026-10-09
 
 ### Added
