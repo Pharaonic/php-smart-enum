@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 8.1.2 - Unreleased
+
+### Fixed
+
+- `is<Case>()` checks no longer depend on the process locale. Under a Turkish locale (`tr_TR`), checks for upper-case case names containing `I`, such as `isPending()` for `PENDING`, threw `Error: Call to undefined method`.
+
 ## 8.1.1 - 2026-10-09
 
 ### Changed

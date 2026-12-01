@@ -2,7 +2,15 @@
 
 ## Supported versions
 
-Security fixes are released for the latest release only. The package has not had a stable release yet.
+Security fixes are released for the latest version of each maintained release line:
+
+| Version  | PHP | Supported          |
+|----------|-----|--------------------|
+| `8.5.x`  | 8.5 | :white_check_mark: |
+| `8.4.x`  | 8.4 | :white_check_mark: |
+| `8.3.x`  | 8.3 | :white_check_mark: |
+| `8.2.x`  | 8.2 | :white_check_mark: |
+| `8.1.x`  | 8.1 | :white_check_mark: |
 
 ## Reporting a vulnerability
 

@@ -14,6 +14,10 @@ namespace Pharaonic\SmartEnum;
  */
 final class CaseMethods
 {
+    private const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+    private const LOWER = 'abcdefghijklmnopqrstuvwxyz';
+
     /**
      * Cases keyed by enum class, then by method name.
      *
@@ -21,9 +25,7 @@ final class CaseMethods
      */
     private static array $methods = [];
 
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * Cases of the given enum keyed by their is<Case>() method name.
@@ -67,13 +69,21 @@ final class CaseMethods
      * Each underscore-separated word is capitalized; a word that is entirely
      * upper case is title-cased (PENDING => Pending, IN_COOKING => InCooking),
      * any other word keeps its letters (onHold => OnHold, HTTPError => HTTPError).
+     *
+     * Only ASCII letters change case. strtoupper(), strtolower() and ucfirst()
+     * follow the process locale on PHP 8.1, where a Turkish locale maps I to a
+     * dotless i, so they are not used here.
      */
     public static function methodName(string $case): string
     {
         $method = 'is';
 
         foreach (explode('_', $case) as $word) {
-            $method .= ucfirst(strtoupper($word) === $word ? strtolower($word) : $word);
+            if (strtr($word, self::LOWER, self::UPPER) === $word) {
+                $word = strtr($word, self::UPPER, self::LOWER);
+            }
+
+            $method .= strtr(substr($word, 0, 1), self::LOWER, self::UPPER) . substr($word, 1);
         }
 
         return $method;
