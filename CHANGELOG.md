@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## 8.6.0 - Unreleased
+## 8.6.0 - 2026-12-01
 
 The `8.6.x` line targets PHP 8.6. Behavior is identical to the `8.5.x` line.
 
