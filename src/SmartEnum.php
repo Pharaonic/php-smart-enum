@@ -30,7 +30,7 @@ trait SmartEnum
                 'Call to ambiguous method %s::%s(): matches cases %s.',
                 static::class,
                 $name,
-                implode(', ', array_map(static fn (\UnitEnum $match): string => $match->name, $matches)),
+                implode(', ', array_map(static fn(\UnitEnum $match): string => $match->name, $matches)),
             ));
         }
 
@@ -44,7 +44,7 @@ trait SmartEnum
      */
     public static function names(): array
     {
-        return array_map(static fn (\UnitEnum $case): string => $case->name, static::cases());
+        return array_map(static fn(\UnitEnum $case): string => $case->name, static::cases());
     }
 
     /**
@@ -54,7 +54,7 @@ trait SmartEnum
      */
     public static function labels(): array
     {
-        return array_map(static fn (self $case): string => $case->label(), static::cases());
+        return array_map(static fn(self $case): string => $case->label(), static::cases());
     }
 
     /**
