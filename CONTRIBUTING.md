@@ -16,7 +16,15 @@ Please open an issue before proposing a new public method.
 
 ## Supported PHP versions
 
-PHP 8.4 (`>=8.4 <8.5`) on this branch. Each PHP minor has its own `8.N.x` release line. Keep code compatible with PHP 8.1 so fixes can be backported to every line.
+Each release line targets exactly one PHP version, and the branch name tells you which:
+
+```text
+8.1.x → PHP 8.1
+8.2.x → PHP 8.2
+...
+```
+
+Code on a branch must not use syntax or functions introduced after that branch's PHP version. For a bug fix, start from the oldest line that has the bug; maintainers port it to the newer lines.
 
 ## 1. Fork
 
@@ -38,7 +46,11 @@ composer install
 
 ## 4. Create a branch
 
+Start from the line you are targeting:
+
 ```bash
+git checkout 8.1.x
+git pull upstream 8.1.x
 git checkout -b fix/short-description
 ```
 
@@ -55,18 +67,18 @@ docs/
 ## 5. Run tests
 
 ```bash
-composer test      # PHPUnit
-composer analyse   # PHPStan (level max)
-composer lint      # PHP_CodeSniffer (PSR-12)
-composer check     # all of the above
-composer validate --strict
+composer test           # Pest
+composer analyse        # PHPStan (level max)
+composer format:check   # Pint; `composer format` fixes the style
+composer security       # Composer audit
+composer check          # composer validate --strict and all of the above
 ```
 
-All checks must pass. CI runs them on the PHP version of the branch (PHP 8.4 on `8.4.x`).
+All checks must pass. CI runs them on the branch's PHP version, on Linux and Windows, with the lowest and highest allowed dependencies.
 
 ## 6. Follow the coding style
 
-- PSR-12, enforced by `composer lint`; `composer format` fixes most issues.
+- PER coding style, enforced by Pint (`composer format:check`); `composer format` fixes it.
 - `declare(strict_types=1);` in every PHP file.
 - Strict comparisons only (`===`). Loose comparison needs a documented reason.
 - Do not assume every enum is backed: handle `UnitEnum` and `BackedEnum` deliberately.
@@ -78,11 +90,11 @@ All checks must pass. CI runs them on the PHP version of the branch (PHP 8.4 on 
 git push origin fix/short-description
 ```
 
-Open the pull request and fill in the template.
+Open the pull request against the version branch you started from, and fill in the template.
 
 - Keep each change focused.
 - Add or update tests for every behavior change.
-- Add an entry to `CHANGELOG.md` under `Unreleased`.
+- Add an entry to `CHANGELOG.md` under the line's next version, headed `## 8.N.p - Unreleased`.
 - Update `docs/` (the pharaonic.dev documentation) when the public API or usage changes.
 
 ## Public API changes
