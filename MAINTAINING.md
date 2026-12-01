@@ -32,7 +32,7 @@ There is no `8.0.x`: native enums arrived in PHP 8.1. `develop` follows the newe
 
 ## Branch notes
 
-Tooling follows each line's PHP. `8.5.x` uses Pest 4 on PHPUnit 12.5 and Pint's `per` preset. PHPStan analyses `src/` and `tests/Fixtures/`, because the trait is only analysed where an enum uses it.
+Tooling follows each line's PHP. `8.6.x` uses Pest 5 on PHPUnit 13.4 and Pint's `per` preset. PHPStan analyses `src/` and `tests/Fixtures/`, because the trait is only analysed where an enum uses it.
 
 ## Documentation
 
